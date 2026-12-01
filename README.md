@@ -103,6 +103,7 @@ Status legend (2026-10-20). **Live status**: ✅ signal computes on today's chai
 || **VRP (14–60 DTE, 6‑focus ticker)** | `alpha_55_vrp_focus/` | VRP = IV² − RV² with ATM IV from 14–60 DTE ±2% moneyness, RV 252d with 60d floor, cross‑sectionally ranked over AAPL, MSFT, GOOGL, AMZN, SPY, QQQ | ✅ Snapshot OK (6 focus tickers) | n/a — needs accumulated snapshots | not yet tested | n/a |
 
 ||| **IV Term Structure Slope** | `alpha_56_iv_term_slope/` | ATM IV curve slope (near ~7 DTE vs far ~45-60 DTE), normalized by far IV; cross-sectional rank over 6 focus tickers + IC vs 5-day forward returns | ✅ Snapshot OK (4 DTE / 46 DTE, values pending live data) | n/a — needs accumulated snapshots | not yet tested | not tested |
+||| **IV Skew Dynamics (Cross-Skew Δ)** | `alpha_57_iv_skew_dynamics/` | Cross-sectional near (~30 DTE) vs far (~60-90 DTE) 25Δ put-call skew change (Δskew = near_skew − far_skew); cross-sectional rank over 6 focus tickers | ✅ Snapshot OK (6 focus tickers) | n/a — needs accumulated snapshots | not yet tested | not tested |
 
 **Removed duplicates**
 
