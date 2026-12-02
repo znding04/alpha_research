@@ -237,3 +237,7 @@ IC horizon: 5d forward return for timing tests, one 5-day period for cross-secti
 ## New Signals Added (2026-11-27)
 
 - **IV Skew Dynamics (alpha_54)** (`alpha_54_iv_skew_dynamics/`): Put-call IV skew at ~30 DTE using fixed moneyness — `skew = IV(put ≈ 95% spot) − IV(call ≈ 105% spot)` — with no Black-Scholes delta root-finding (transparent, dependency-free, distinct from delta-solved RR25 alphas 02/42/51). Cross-sectional rank over the 6 focus tickers plus a 5-day skew *change* (Δskew) computed from persisted snapshots (`data/iv_skew_54_history.json`) once ≥2 days exist. Positive skew = downside tail fear; rising Δskew = fear building. Live snapshot → `data/iv_skew_54_latest.csv`; main + ic_analysis + notes.md complete. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix already in place).
+
+## New Signals Added (2026-12-02)
+
+- **VRP (Variance Risk Premium)** (`alpha_59_vrp/`): Classic variance risk premium signal — VRP = ATM_IV² − RV², computed per ticker across the 6 focus names (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). ATM IV from nearest liquid expiration with ±5% moneyness filter; RV = 20-trading-day close-to-close realized vol annualized by √252. VRP > 0 → IV overstates RV (short vol premium); VRP < 0 → IV understates RV (rich vol). Cross-sectionally ranked by abs(VRP); VRP_ratio reports magnitude relative to RV². Live snapshot → `data/vrp59_latest.csv`; main + ic_analysis + notes.md complete.
