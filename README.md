@@ -241,3 +241,7 @@ IC horizon: 5d forward return for timing tests, one 5-day period for cross-secti
 ## New Signals Added (2026-12-02)
 
 - **VRP (Variance Risk Premium)** (`alpha_59_vrp/`): Classic variance risk premium signal — VRP = ATM_IV² − RV², computed per ticker across the 6 focus names (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). ATM IV from nearest liquid expiration with ±5% moneyness filter; RV = 20-trading-day close-to-close realized vol annualized by √252. VRP > 0 → IV overstates RV (short vol premium); VRP < 0 → IV understates RV (rich vol). Cross-sectionally ranked by abs(VRP); VRP_ratio reports magnitude relative to RV². Live snapshot → `data/vrp59_latest.csv`; main + ic_analysis + notes.md complete.
+
+## New Signals Added (2026-12-03)
+
+- **VRP with HAR-RV Forecast** (`alpha_60_vrp_har/`): Variance Risk Premium with Heterogeneous Autoregressive realized-volatility forecast (Corsi 2009) — VRP = ATM_IV² − HAR_RV_forecast², where HAR_RV uses daily/weekly/monthly realized components instead of a simple trailing RV window. ATM IV from nearest liquid expiration with ±5% moneyness filter; HAR-RV forecast from 1d/5d/22d squared-return windows with β≈(0.3, 0.3, 0.3). Live snapshot → `data/vrp60_har_latest.csv`; main + ic_analysis + notes.md complete. Distinct from simple trailing-RV VRPs (04/21/23/33/38/41/52/53/59) by using multi-horizon volatility forecasting.
