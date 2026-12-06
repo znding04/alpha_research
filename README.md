@@ -251,3 +251,7 @@ IC horizon: 5d forward return for timing tests, one 5-day period for cross-secti
 ## New Signals Added (2026-12-05)
 
 - **IV Smile-Slope Skew Dynamics** (`alpha_62_iv_skew_slope/`): OLS regression of IV against log-moneyness across all liquid OTM strikes at ~30 DTE (14–60 DTE window) for the 6 focus tickers (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). Negative slope = steeper put skew (downside tail fear). Distinct from point-estimate skew alphas by using full-smile regression — more robust than a single delta point. Cross-sectional slope rank + 5-day slope change (Δslope) from persisted history. Live snapshot → `data/iv_skew_slope_latest.csv`; main + ic_analysis + notes.md complete. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix verified).
+
+## New Signal Added (2026-12-06)
+
+- **VRP Cross-Sectional Slope** (`alpha_63_vrp_cross_slope/`): VRP = ATM_IV² − RV² cross-sectionally regressed on moneyness distance, then 5-day slope change to capture mean-reversion pressure. Tracks which names are experiencing stronger/weaker volatility risk premium and how that distribution shifts over time. Adds temporal dynamics via 5-day ΔVRP from accumulated daily snapshots. Distinct from alpha_61 (static VRP snapshot), alpha_59 (classic VRP per ticker), and alpha_62 (IV smile slope). Computes VRP level, ATM IV, realized vol, VRP ratio, and 5-day VRP change. Output: `data/vrp_cross_slope_latest.csv`. History: `data/vrp_cross_slope_history.json`. Main + ic_analysis + notes.md complete.
