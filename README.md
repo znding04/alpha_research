@@ -307,3 +307,7 @@ IC horizon: 5d forward return for timing tests, one 5-day period for cross-secti
 
 ## New Signal Added (2026-12-16)
 - **VRP CM 30d (alpha_73_vrp_cm_30d/)**: Variance Risk Premium using 30-day constant-maturity interpolated IV minus 30-trading-day trailing realized vol — `VRP = IV_CM(30d)² − RV_30d²` via total-variance linear interpolation of ATM IVs across expirations (2 < DTE ≤ 180), interpolated to exactly 30d. RV = 30-trading-day close-to-close log-return std × √252. Cross-sectionally ranked over the 6 focus tickers (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). Live snapshot → `data/vrp73_cm_30d_latest.csv`; main + ic_analysis + notes.md complete. Distinct from existing VRPs by pairing CM IV(30d) with a 30d RV window — same-horizon IV vs RV premium to test cross-sectional predictive power. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix verified by re-running `alpha_01_iv_rank/main.py`).
+
+## New Signal Added (2026-12-17)
+
+- **IV Skew Dynamics (nearest-expiry ATM put-call skew)** (`alpha_74_iv_skew_dynamics/`): Simple point-estimate skew = median IV(puts within ±2% moneyness) − median IV(calls within ±2% moneyness) at the nearest yfinance expiration >2 DTE, cross-sectionally ranked over the 6 focus tickers (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). Positive skew = puts richer than calls (downside tail-hedge demand). Live snapshot → `data/iv_skew_latest.csv`; main + ic_analysis + notes.md complete. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix verified by re-running `alpha_01_iv_rank/main.py`).
