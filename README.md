@@ -59,6 +59,7 @@ Status legend (2026-10-20). **Live status**: ✅ signal computes on today's chai
 |---|---|---|---|---|---|---|
 | **IV Rank** | `alpha_01_iv_rank/` | ATM IV vs median IV spread across liquid contracts | ✅ Snapshot OK | n/a — needs option-chain snapshots | n/a | n/a |
 | **IV Rank Percentile** | `alpha_30_iv_rank_percentile/` | ATM IV percentile vs near-term option-chain range (30d) | ✅ Snapshot OK | n/a — needs accumulated snapshots | not yet tested | n/a |
+| **IV Rank Percentile** | `alpha_75_iv_rank_percentile/` | Current ATM IV percentile vs trailing 1-year IV proxy history (yfinance closes → rolling 20-day annualized vol); high percentile = rich vol, low = cheap vol | ✅ Snapshot OK (14 tickers, 2026-12-18; weekend IV floor 0.0625 depresses percentiles to ~0) | n/a — needs accumulated snapshots | not yet tested | n/a |
 | **IV Skew Dynamics** | `alpha_02_iv_skew_dynamics/` | 25-delta put-call skew (Black-Scholes delta) at ~30d / ~75d & skew term slope | ✅ Snapshot OK | ❌ **−0.020** (t −0.3), SPY time-series | not yet tested | not tested (historical IC not significant) |
 | **IV Skew Dynamics** | `alpha_28_iv_skew_dynamics/` | Cross-sectional 25d put-call IV skew across expirations; near-term skew vs forward returns | ✅ Snapshot OK | ❌ None (new signal) | not yet tested | n/a |
 | **IV Term Structure Slope (Refined)** | `alpha_27_iv_term_refined/` | ATM IV term structure slope normalized by near IV (near ~7 DTE, far ~49 DTE or farthest available) — cross-sectional mean-reversion stress signal | ✅ Snapshot OK (16 tickers, 2026-10-30) | n/a — needs accumulated snapshots | not yet tested | not tested |
@@ -311,3 +312,31 @@ IC horizon: 5d forward return for timing tests, one 5-day period for cross-secti
 ## New Signal Added (2026-12-17)
 
 - **IV Skew Dynamics (nearest-expiry ATM put-call skew)** (`alpha_74_iv_skew_dynamics/`): Simple point-estimate skew = median IV(puts within ±2% moneyness) − median IV(calls within ±2% moneyness) at the nearest yfinance expiration >2 DTE, cross-sectionally ranked over the 6 focus tickers (AAPL, MSFT, GOOGL, AMZN, SPY, QQQ). Positive skew = puts richer than calls (downside tail-hedge demand). Live snapshot → `data/iv_skew_latest.csv`; main + ic_analysis + notes.md complete. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix verified by re-running `alpha_01_iv_rank/main.py`).
+
+## New Signal Added (2026-12-18)
+
+- **IV Rank Percentile** (`alpha_75_iv_rank_percentile/`): Current ATM IV percentile vs trailing 1-year IV proxy history (yfinance daily closes → rolling 20-day annualized vol). High percentile = rich vol (mean-reversion bearish / short vol), low percentile = cheap vol (mean-reversion bullish / long vol). Live snapshot → `data/iv_rank_percentile_latest.csv`; main + ic_analysis + notes.md complete. Also regenerated `data/iv_rank_latest.csv` (alpha_01 int64 dtype fix verified by re-running `alpha_01_iv_rank/main.py`).
+
+### What it computes
+- **Current ATM IV**: from nearest liquid expiration (2–180 DTE), ATM strike ±2% moneyness, IV > 5%.
+- **IV proxy history**: yfinance daily close prices over 365 days → rolling 20-day annualized realized vol (√252).
+- **IV percentile**: fraction of past daily IV proxies below current ATM IV × 100.
+- Output saved to `data/iv_rank_percentile_latest.csv`.
+
+### Interpretation
+| Regime | IV Percentile | Expected Forward Return |
+|--------|---------------|------------------------|
+| Risk-off / Panic | High (>80%) | Mean-reversion down (IV falls) → short vol profitable |
+| Risk-on / Complacent | Low (<20%) | Mean-reversion up (IV rises) → long vol profitable |
+| Normal | 20–80% | Neutral / no strong view |
+
+### Known Limitations
+1. **Hybrid history** — Current IV is implied; history is realized-vol proxy. Not pure IV percentile.
+2. **No historical option chains** — yfinance cannot provide true historical IV. True IV percentiles require stored daily option-chain snapshots.
+3. **Weekend floors** — yfinance often floors ATM IV at 0.0625 (6.25%) overnight; depresses signal.
+4. **Single expiration** — Nearest expiry ignores term structure; may be contaminated by earnings/events.
+
+### Next Steps
+1. Run daily via cron to accumulate snapshots.
+2. Compute real rolling IC after 30+ days.
+3. Test against VIX-futures or straddle returns (not yet scored).
