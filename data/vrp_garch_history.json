@@ -1,0 +1,46 @@
+{
+  "2026-12-22": {
+    "MSFT": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.3797,
+      "vrp": -0.14023,
+      "vrp_ratio": -0.972899,
+      "vrp_rank": 1
+    },
+    "AMZN": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.3604,
+      "vrp": -0.125972,
+      "vrp_ratio": -0.969924,
+      "vrp_rank": 2
+    },
+    "GOOGL": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.3409,
+      "vrp": -0.112289,
+      "vrp_ratio": -0.966382,
+      "vrp_rank": 3
+    },
+    "QQQ": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.3111,
+      "vrp": -0.09287,
+      "vrp_ratio": -0.959636,
+      "vrp_rank": 4
+    },
+    "AAPL": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.2765,
+      "vrp": -0.072534,
+      "vrp_ratio": -0.948898,
+      "vrp_rank": 5
+    },
+    "SPY": {
+      "atm_iv": 0.0625,
+      "garch_rv_forecast": 0.2213,
+      "vrp": -0.045079,
+      "vrp_ratio": -0.920257,
+      "vrp_rank": 6
+    }
+  }
+}
